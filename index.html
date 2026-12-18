@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrewgeniX — Relief Agents that do, so you don't have to</title>
+  <meta name="description" content="Office help for small service businesses — customer replies, bookings and invoices, approved by you.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23160b2e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='22' font-weight='700' fill='%2322d3ee'%3EGX%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#160b2e;--panel:#211447;--text:#fff;--silver:#cbd5e1;--muted:#b9b3d6;
+      --violet:#8b5cf6;--turquoise:#2dd4bf;--cyan:#22d3ee;--pink:#f0abfc;
+      --grad:linear-gradient(92deg,#6d28d9 0%,#8b5cf6 38%,#22d3ee 78%,#2dd4bf 100%);
+      --line:rgba(203,213,225,.16)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;
+      background:
+        radial-gradient(1.5px 1.5px at 12% 8%,rgba(255,255,255,.9),transparent 60%),
+        radial-gradient(1px 1px at 82% 14%,rgba(240,171,252,.9),transparent 60%),
+        radial-gradient(1.5px 1.5px at 64% 4%,rgba(34,211,238,.9),transparent 60%),
+        radial-gradient(ellipse 80% 46% at 85% -6%,rgba(45,212,191,.20),transparent 65%),
+        radial-gradient(ellipse 90% 52% at 8% -4%,rgba(109,40,217,.50),transparent 68%),
+        linear-gradient(180deg,#160b2e 0%,#1a0f3a 46%,#0d2b33 130%);
+      background-attachment:fixed
+    }
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{line-height:1.12}
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:auto;padding:0 20px}
+    .script{font-family:"Great Vibes",cursive;font-weight:400}
+    .grad-text{background:linear-gradient(92deg,#c4b5fd,#f0abfc 42%,#22d3ee 78%,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .topbar{position:sticky;top:0;z-index:30;background:rgba(22,11,46,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .topbar-inner{display:flex;align-items:center;min-height:64px;gap:14px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+    .brand .script{font-size:1.9rem;padding-top:4px}
+    .gx-logo{
+      width:44px;height:44px;border:1px solid rgba(240,171,252,.55);border-radius:50%;display:grid;place-items:center;
+      font-family:Orbitron,sans-serif;font-weight:800;font-size:16px;letter-spacing:-2px;
+      background:radial-gradient(circle at 35% 30%,#a78bfa 0,#6d28d9 38%,#0f1d35 78%);
+      box-shadow:0 0 18px rgba(139,92,246,.7)
+    }
+    .gx-logo span{background:linear-gradient(135deg,#22d3ee 20%,#f0abfc 65%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .topnav{margin-left:auto;display:flex;align-items:center;gap:4px}
+    .topnav a.link{padding:10px 12px;text-decoration:none;color:var(--silver);font-weight:700;font-size:.93rem;border-radius:10px}
+    .topnav a.link:hover{color:#fff}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:999px;
+      background:var(--grad);color:#fff;font-weight:800;text-decoration:none;border:0;cursor:pointer;
+      box-shadow:0 8px 30px rgba(139,92,246,.42);text-align:center
+    }
+    .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .btn.small{min-height:44px;padding:9px 20px;font-size:.95rem}
+    .btn.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(240,171,252,.45);box-shadow:none}
+    .hero{text-align:center;padding:56px 0 76px;overflow:hidden}
+    .hero-emblem{width:min(540px,92vw);height:250px;margin:auto;border:1px solid rgba(139,92,246,.45);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 55%,rgba(34,211,238,.15),transparent 24%),linear-gradient(135deg,rgba(109,40,217,.28),rgba(13,43,51,.72));box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 46px rgba(109,40,217,.35)}
+    .hero-mark{width:150px;height:150px;border:2px solid rgba(240,171,252,.7);border-radius:34px;display:grid;place-items:center;font-family:Orbitron,sans-serif;font-size:58px;font-weight:800;letter-spacing:-8px;padding-right:8px;transform:rotate(45deg);background:linear-gradient(135deg,rgba(109,40,217,.55),rgba(34,211,238,.12));box-shadow:inset 0 0 28px rgba(34,211,238,.12),0 0 30px rgba(139,92,246,.5)}
+    .hero-mark b{transform:rotate(-45deg);background:linear-gradient(135deg,#22d3ee,#f0abfc,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-word{margin-top:14px;font-size:2.2rem}
+    .descriptor{margin:30px auto 0;max-width:44ch;color:var(--silver);font-weight:700}
+    .hero h1{font-size:clamp(2.25rem,6vw,3.9rem);max-width:19ch;margin:20px auto 0}
+    .sub{color:var(--muted);font-size:clamp(1.02rem,2.2vw,1.18rem);max-width:58ch;margin:18px auto 0}
+    .sub strong{color:#fff}
+    .hero-cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+    .price-note{margin-top:18px;color:var(--muted);font-size:.97rem;font-weight:700}
+    .price-note b{color:#fff}
+    .band{border-block:1px solid var(--line);background:rgba(30,17,64,.55)}
+    .band .wrap{padding-top:42px;padding-bottom:42px;text-align:center}
+    .band .script{font-size:clamp(2.1rem,5vw,3rem);display:block}
+    .band p{color:var(--silver);max-width:62ch;margin:10px auto 0;font-weight:700}
+    section.block{padding:84px 0 8px}
+    .sec-head{max-width:680px}
+    .sec-head .script{font-size:clamp(2.3rem,5vw,3.2rem);display:block;line-height:1.15}
+    .sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-top:4px}
+    .sec-head p{color:var(--muted);margin-top:14px;font-size:1.08rem}
+    .agents{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .agent{position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(109,40,217,.34),rgba(33,20,71,.9) 52%,rgba(13,60,66,.75));border:1px solid rgba(139,92,246,.4);border-radius:26px;padding:32px 28px 28px}
+    .agent::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(34,211,238,.35);box-shadow:0 0 0 18px rgba(34,211,238,.05),0 0 0 40px rgba(217,70,239,.04)}
+    .agent .icon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--grad);box-shadow:0 10px 26px rgba(109,40,217,.55)}
+    .agent .icon svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .agent .role{margin-top:20px;font-family:Orbitron,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.2em;color:var(--pink);text-transform:uppercase}
+    .agent h3{font-size:1.55rem;font-weight:800;margin-top:6px}
+    .agent .does{color:var(--silver);margin-top:10px}
+    .agent ul{margin:18px 0 0;padding:0;list-style:none}
+    .agent li{padding:10px 0 10px 26px;position:relative;color:var(--muted);border-top:1px dashed rgba(203,213,225,.16);font-size:.98rem}
+    .agent li::before{content:"✦";position:absolute;left:2px;top:9px;color:var(--turquoise);font-size:.85rem}
+    .agent li b{color:#fff}
+    .boss{margin-top:84px;border-radius:30px;overflow:hidden;border:1px solid rgba(45,212,191,.35);background:linear-gradient(140deg,rgba(30,17,64,.92),rgba(13,43,51,.92));display:grid;grid-template-columns:1.05fr .95fr}
+    .boss-copy{padding:50px 46px}
+    .boss-copy .script{font-size:clamp(2.2rem,4.6vw,3rem);display:block}
+    .boss-copy h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800}
+    .boss-copy>p{color:var(--muted);margin-top:14px}
+    .boss-copy>p b{color:#fff}
+    .boss-list{margin:24px 0 0;padding:0;list-style:none}
+    .boss-list li{padding:12px 0 12px 28px;position:relative;border-top:1px dashed rgba(203,213,225,.16);color:var(--muted)}
+    .boss-list li::before{content:"✦";position:absolute;left:2px;top:11px;color:var(--pink)}
+    .boss-list b{color:#fff}
+    .taps{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    .tap{padding:9px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);font-weight:800;font-size:.95rem;background:rgba(255,255,255,.05)}
+    .tap.approve{background:var(--grad);border:0}
+    .boss-img{min-height:320px;display:grid;place-items:center;position:relative;overflow:hidden}
+    .boss-img::before{content:"GX";position:absolute;font-family:Orbitron,sans-serif;font-size:150px;font-weight:800;letter-spacing:-18px;color:transparent;-webkit-text-stroke:2px rgba(34,211,238,.3);text-shadow:18px 18px 0 rgba(217,70,239,.12);transform:rotate(-8deg)}
+    .steps{margin-top:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .step{background:rgba(33,20,71,.72);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
+    .step .k{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:Orbitron,sans-serif;font-weight:800;background:var(--grad);box-shadow:0 8px 22px rgba(109,40,217,.5)}
+    .step h3{font-size:1.22rem;margin-top:16px}
+    .step p{color:var(--muted);margin-top:9px;font-size:.97rem}
+    .banner{margin-top:84px;border-radius:26px;overflow:hidden;border:1px solid rgba(139,92,246,.45);box-shadow:0 20px 56px rgba(0,0,0,.45);min-height:280px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 100%,rgba(34,211,238,.25),transparent 36%),linear-gradient(135deg,#28135a,#0e3540)}
+    .banner-inner{padding:44px 20px}
+    .banner-inner .gx-logo{width:86px;height:86px;margin:0 auto 18px;font-size:30px;border-radius:24px;transform:rotate(45deg)}
+    .banner-inner .gx-logo span{transform:rotate(-45deg)}
+    .banner-inner h2{font-size:clamp(2rem,5vw,3.6rem);max-width:18ch;margin:auto}
+    .outcomes{margin-top:46px;display:grid;grid-template-columns:1fr 1fr;gap:14px 44px}
+    .outcome{display:flex;gap:14px;padding:16px 0;border-top:1px dashed rgba(203,213,225,.18);color:var(--muted)}
+    .outcome .star{color:var(--turquoise);flex:none}
+    .outcome b{color:#fff;display:block}
+    .pricing{margin-top:46px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
+    .price-card{background:rgba(33,20,71,.78);border:1px solid rgba(139,92,246,.4);border-radius:28px;padding:40px 38px}
+    .price-row{padding:22px 0;border-bottom:1px solid var(--line)}
+    .price-row:first-child{padding-top:0}
+    .price-row h3{font-size:1.3rem}
+    .price-row p{color:var(--muted);margin-top:6px;font-size:.98rem}
+    .amount{font-family:Orbitron,sans-serif;font-size:2rem;font-weight:800;margin-top:12px}
+    .amount small{font-family:Manrope,sans-serif;font-size:.78rem;letter-spacing:.16em;color:var(--pink);display:block;margin-top:4px}
+    .due{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;padding-top:26px}
+    .due .label{color:var(--muted);font-weight:800;letter-spacing:.14em;font-size:.76rem}
+    .due .total{font-family:Orbitron,sans-serif;font-size:clamp(2.2rem,6vw,3rem);font-weight:800}
+    .due p{color:var(--muted);max-width:32ch;margin-top:6px}
+    .price-side{border-radius:28px;border:1px solid rgba(45,212,191,.35);padding:38px 32px;text-align:center;background:linear-gradient(160deg,rgba(109,40,217,.4),rgba(13,60,66,.8));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+    .price-side .gx-logo{width:128px;height:128px;border-radius:30px;font-size:46px;letter-spacing:-6px}
+    .price-side .script{font-size:2.6rem}
+    .price-side p{color:var(--silver);font-weight:600;max-width:30ch}
+    .final{margin-top:96px;text-align:center;padding:64px 24px;border-radius:30px;border:1px solid rgba(139,92,246,.45);background:radial-gradient(ellipse 72% 95% at 50% 0%,rgba(109,40,217,.42),transparent 68%),rgba(22,11,46,.72)}
+    .final .gx-logo{width:108px;height:108px;margin:0 auto 8px;border-radius:50%;font-size:38px}
+    .final .script{font-size:clamp(2.6rem,6vw,3.8rem);display:block}
+    .final h2{font-size:clamp(1.7rem,4.4vw,2.5rem);max-width:24ch;margin:6px auto 0}
+    .final>p{color:var(--muted);margin:16px auto 0;max-width:50ch}
+    .cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+    .tagline{font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .final .tagline{margin-top:34px;font-size:.82rem;color:var(--silver)}
+    footer{margin-top:72px;border-top:1px solid var(--line);padding:32px 0 14px;color:var(--muted);font-size:.95rem}
+    footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+    footer .fbrand{display:flex;align-items:center;gap:10px}
+    footer .fbrand .gx-logo{width:34px;height:34px;border-radius:50%;font-size:12px}
+    footer a{color:var(--silver);font-weight:700;padding:8px 0;display:inline-block}
+    @media(max-width:880px){.topnav a.link{display:none}.agents{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.boss{grid-template-columns:1fr}.boss-img{order:-1;min-height:260px}.pricing{grid-template-columns:1fr}}
+    @media(max-width:560px){body{font-size:16px}.wrap{padding-inline:16px}.topnav .btn{padding:8px 12px;font-size:.82rem}.hero{padding-top:36px}.hero-emblem{height:220px}.hero-mark{width:125px;height:125px;font-size:48px}.hero-word{font-size:1.7rem}.boss-copy{padding:38px 24px}.steps{grid-template-columns:1fr}.outcomes{grid-template-columns:1fr}.price-card{padding:32px 24px}.due{align-items:flex-start}.final{padding-inline:18px}.cta-row .btn{width:100%}.brand .script{font-size:1.65rem}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="CrewgeniX home"><span class="gx-logo"><span>GX</span></span><span class="script grad-text">CrewgeniX</span></a>
+      <nav class="topnav" aria-label="Page sections">
+        <a class="link" href="#agents">Relief Agents</a><a class="link" href="#how">How it works</a><a class="link" href="#pricing">Pricing</a>
+        <a class="btn small" href="https://buy.stripe.com/dRm6oI9Os6X59mEfg01Fe00" target="_blank" rel="noopener">Get CrewgeniX access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-emblem" aria-label="CrewgeniX emblem">
+          <div class="hero-mark"><b>GX</b></div>
+          <div class="script grad-text hero-word">CrewgeniX</div>
+        </div>
+        <p class="descriptor">Office help for small service businesses — customer replies, bookings &amp; invoices, approved by you.</p>
+        <h1>Get your evenings back. <span class="grad-text">Your Relief Agents handle the office.</span></h1>
+        <p class="sub">CrewgeniX is built for busy small service businesses — cleaning, handyman, power washing, window washing, and everyone else doing admin at 11pm. Describe your business in plain English, once. <strong>Three Relief Agents get to work — and anything tricky waits for your approval.</strong></p>
+        <div class="hero-cta">
+          <a class="btn" href="https://buy.stripe.com/dRm6oI9Os6X59mEfg01Fe00" target="_blank" rel="noopener">Get CrewgeniX access — $199 once</a>
+          <a class="btn ghost" href="https://buy.stripe.com/28EaEYaSwftBfL26Ju1Fe01" target="_blank" rel="noopener">Optional maintenance — $39.99/month</a>
+        </div>
+        <p class="price-note"><b>$199</b> one-time app access &nbsp;·&nbsp; <b>$39.99/month</b> optional maintenance &amp; updates &nbsp;·&nbsp; <b>$238.99</b> to start with maintenance</p>
+      </div>
+    </section>
+
+    <div class="band"><div class="wrap"><span class="script grad-text">You run the jobs. We run the office.</span><p>More of your day on the work you love and the people you love — less of it buried in messages, invoices, and calendar juggling.</p></div></div>
+
+    <section class="block" id="agents">
+      <div class="wrap">
+        <div class="sec-head"><span class="script grad-text">Meet your crew</span><h2>Three Relief Agents, on your team</h2><p>No jargon, no 47-step setup. You describe your business in your own words, and the agents set up around it — then they read it again before they do anything.</p></div>
+        <div class="agents">
+          <article class="agent">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <p class="role">Relief Agent 01</p><h3>Customer Service</h3><p class="does">Faster responses, without you living in your inbox.</p>
+            <ul><li><b>Routine messages</b> get a reply drafted in your voice, from your business details.</li><li><b>Paste in a customer message</b> and the agent answers it — or holds it for you.</li><li><b>Unhappy customers</b> never get a canned reply. They land in your queue first.</li></ul>
+          </article>
+          <article class="agent">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div>
+            <p class="role">Relief Agent 02</p><h3>Invoicing</h3><p class="does">Invoices out the door, so getting paid is easier.</p>
+            <ul><li><b>Every invoice</b> is created, tracked, and flagged if it goes past due.</li><li><b>Overdue invoices</b> get followed up so you don't have to be the bad guy.</li><li><b>Big discounts</b> wait for your approval before anything goes out.</li></ul>
+          </article>
+          <article class="agent">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <p class="role">Relief Agent 03</p><h3>Scheduling</h3><p class="does">Bookings handled, calendar kept sane.</p>
+            <ul><li><b>Jobs booked in</b> against your real working hours.</li><li><b>Overlaps get held,</b> helping prevent double bookings — the clash lands in your queue.</li><li><b>Jobs coming up</b> sit right on your dashboard, at a glance.</li></ul>
+          </article>
+        </div>
+        <div class="boss">
+          <div class="boss-copy">
+            <span class="script grad-text">You're still the boss</span><h2>Nothing tricky goes out without you</h2>
+            <p>When the Relief Agents need approval, they ask for it in the <b>Needs approval</b> part of the app. Anything sensitive stops there. You approve it, edit it, or handle it yourself — and every decision is logged.</p>
+            <ul class="boss-list"><li><b>An unhappy customer</b> who needs a human, not a template.</li><li><b>A discount over your limit</b> — like $240 off when your cap is $200.</li><li><b>A scheduling conflict</b> — two jobs that want the same slot.</li></ul>
+            <div class="taps"><span class="tap approve">Approve</span><span class="tap">Edit</span><span class="tap">Handle it myself</span></div>
+          </div>
+          <div class="boss-img" aria-label="GX approval emblem"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how">
+      <div class="wrap">
+        <div class="sec-head"><span class="script grad-text">Easy as it gets</span><h2>Up and running in four steps</h2><p>Pay at the checkout link, create your account, gain access, input your business — and your Relief Agents get to work.</p></div>
+        <div class="steps">
+          <div class="step"><div class="k">1</div><h3>Pay at checkout</h3><p>$199 once for app access. Add the optional $39.99/month if you want it maintained and updated.</p></div>
+          <div class="step"><div class="k">2</div><h3>Create your account</h3><p>Sign up and gain access to your CrewgeniX dashboard.</p></div>
+          <div class="step"><div class="k">3</div><h3>Input your business</h3><p>One minute, in plain English: what you do, how you charge, your working hours. A sentence or two is plenty.</p></div>
+          <div class="step"><div class="k">4</div><h3>Agents get to work</h3><p>Customer Service, Invoicing, and Scheduling start helping — and ask in Needs approval whenever they need you.</p></div>
+        </div>
+        <div class="banner"><div class="banner-inner"><span class="gx-logo"><span>GX</span></span><h2 class="grad-text">Relief Agents that do, so you don't have to.</h2></div></div>
+        <div class="sec-head" style="margin-top:64px"><span class="script grad-text">Why owners love relief</span><h2>What CrewgeniX is built to give you</h2></div>
+        <div class="outcomes">
+          <div class="outcome"><span class="star">✦</span><p><b>Hours back in your week</b>Less time on repetitive office tasks, more time on jobs, family, and rest.</p></div>
+          <div class="outcome"><span class="star">✦</span><p><b>Faster responses</b>Customers hear back sooner, so good leads don't go cold waiting on you.</p></div>
+          <div class="outcome"><span class="star">✦</span><p><b>Invoices out, payment easier</b>Invoices go out promptly and overdue ones get chased for you.</p></div>
+          <div class="outcome"><span class="star">✦</span><p><b>Fewer calendar headaches</b>Bookings checked against your hours, helping prevent double bookings.</p></div>
+          <div class="outcome"><span class="star">✦</span><p><b>Customer service that shines</b>Helpful, consistent replies in your voice — with you approving the tricky ones.</p></div>
+          <div class="outcome"><span class="star">✦</span><p><b>Passion back in the business</b>Focus on what truly matters instead of drowning in admin.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pricing">
+      <div class="wrap">
+        <div class="sec-head"><span class="script grad-text">Simple, honest pricing</span><h2>The whole price, up front</h2><p>Exactly what a business pays. No hidden fees. No surprises.</p></div>
+        <div class="pricing">
+          <div class="price-card">
+            <div class="price-row"><h3>App access</h3><p>Your business set up once in plain English, three Relief Agents set up around it, and your dashboard with the Needs approval queue.</p><div class="amount">$199<small>ONE TIME</small></div></div>
+            <div class="price-row"><h3>Maintenance and updates</h3><p>Optional. Covers help with a tech failure, maintenance, and updates as CrewgeniX improves.</p><div class="amount">$39.99<small>EVERY MONTH — OPTIONAL</small></div><p style="margin-top:16px"><a class="btn ghost small" href="https://buy.stripe.com/28EaEYaSwftBfL26Ju1Fe01" target="_blank" rel="noopener">Add optional maintenance — $39.99/month</a></p></div>
+            <div class="due"><div><p class="label">DUE TODAY WITH MAINTENANCE</p><div class="total grad-text">$238.99</div><p>$199 to start on its own. With maintenance added, $238.99 today, then $39.99 a month after. That is the whole price.</p></div><a class="btn" href="https://buy.stripe.com/dRm6oI9Os6X59mEfg01Fe00" target="_blank" rel="noopener">Get CrewgeniX access</a></div>
+          </div>
+          <div class="price-side"><span class="gx-logo"><span>GX</span></span><span class="script grad-text">CrewgeniX</span><p>Office help for small service businesses — customer replies, bookings &amp; invoices, approved by you.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="final"><span class="gx-logo"><span>GX</span></span><span class="script grad-text">Ready for relief?</span><h2>One payment. Three Relief Agents. You stay the boss.</h2><p>Stop doing your admin by hand at 11pm. Get CrewgeniX, describe your business once, and let your crew carry the boring stuff.</p><div class="cta-row"><a class="btn" href="https://buy.stripe.com/dRm6oI9Os6X59mEfg01Fe00" target="_blank" rel="noopener">Get CrewgeniX access — $199 once</a><a class="btn ghost" href="https://buy.stripe.com/28EaEYaSwftBfL26Ju1Fe01" target="_blank" rel="noopener">Optional maintenance — $39.99/month</a></div><p class="tagline">Relief Agents that do, so you don't have to.</p></div>
+    </div>
+  </main>
+
+  <footer><div class="wrap"><span class="fbrand"><span class="gx-logo"><span>GX</span></span><span><span class="script grad-text" style="font-size:1.6rem">CrewgeniX</span><br>Relief Agents that do, so you don't have to. Built by Shannon.</span></span><span><a href="mailto:crewgenixreliefagents@gmail.com">crewgenixreliefagents@gmail.com</a></span></div></footer>
+</body>
+</html>
